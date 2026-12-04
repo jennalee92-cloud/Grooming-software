@@ -1,4 +1,4 @@
-export type Json =
+﻿export type Json =
   | string
   | number
   | boolean
@@ -39,6 +39,193 @@ export type Database = {
   }
   public: {
     Tables: {
+      appointment_series: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          interval_weeks: number
+          organization_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          interval_weeks: number
+          organization_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          interval_weeks?: number
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointment_series_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      appointment_services: {
+        Row: {
+          appointment_id: string
+          id: string
+          name: string
+          organization_id: string
+          position: number
+          price_cents: number | null
+          service_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          appointment_id: string
+          id?: string
+          name: string
+          organization_id: string
+          position?: number
+          price_cents?: number | null
+          service_id?: string | null
+        }
+        Update: {
+          appointment_id?: string
+          id?: string
+          name?: string
+          organization_id?: string
+          position?: number
+          price_cents?: number | null
+          service_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointment_services_organization_id_appointment_id_fkey"
+            columns: ["organization_id", "appointment_id"]
+            isOneToOne: false
+            referencedRelation: "appointments"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "appointment_services_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointment_services_organization_id_service_id_fkey"
+            columns: ["organization_id", "service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      appointments: {
+        Row: {
+          cancel_reason: string | null
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          groomer_member_id: string | null
+          group_id: string | null
+          id: string
+          location_id: string
+          notes: string | null
+          organization_id: string
+          pet_id: string
+          series_id: string | null
+          starts_at: string
+          status: Database["public"]["Enums"]["appointment_status"]
+          updated_at: string
+          visit_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          groomer_member_id?: string | null
+          group_id?: string | null
+          id?: string
+          location_id: string
+          notes?: string | null
+          organization_id: string
+          pet_id: string
+          series_id?: string | null
+          starts_at: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
+          visit_id?: string | null
+        }
+        Update: {
+          cancel_reason?: string | null
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          groomer_member_id?: string | null
+          group_id?: string | null
+          id?: string
+          location_id?: string
+          notes?: string | null
+          organization_id?: string
+          pet_id?: string
+          series_id?: string | null
+          starts_at?: string
+          status?: Database["public"]["Enums"]["appointment_status"]
+          updated_at?: string
+          visit_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_organization_id_groomer_member_id_fkey"
+            columns: ["organization_id", "groomer_member_id"]
+            isOneToOne: false
+            referencedRelation: "organization_members"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "appointments_organization_id_location_id_fkey"
+            columns: ["organization_id", "location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "appointments_organization_id_pet_id_fkey"
+            columns: ["organization_id", "pet_id"]
+            isOneToOne: false
+            referencedRelation: "pets"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "appointments_organization_id_series_id_fkey"
+            columns: ["organization_id", "series_id"]
+            isOneToOne: false
+            referencedRelation: "appointment_series"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "appointments_organization_id_visit_id_fkey"
+            columns: ["organization_id", "visit_id"]
+            isOneToOne: false
+            referencedRelation: "grooming_visits"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
       audit_events: {
         Row: {
           action: string
@@ -51,6 +238,7 @@ export type Database = {
           record_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
@@ -83,6 +271,36 @@ export type Database = {
           },
         ]
       }
+      booking_settings: {
+        Row: {
+          organization_id: string
+          reminder_lead_hours: number
+          slot_minutes: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          organization_id: string
+          reminder_lead_hours?: number
+          slot_minutes?: number
+          updated_at?: string
+        }
+        Update: {
+          organization_id?: string
+          reminder_lead_hours?: number
+          slot_minutes?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_settings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       checklist_checks: {
         Row: {
           checked_at: string
@@ -94,6 +312,7 @@ export type Database = {
           period_start: string
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string
           checked_by?: string | null
@@ -150,6 +369,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           checklist_id: string
@@ -203,6 +423,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -254,6 +475,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           email: string | null
+          email_reminders: boolean
           emergency_contact: string | null
           first_name: string
           home_location_id: string | null
@@ -265,8 +487,11 @@ export type Database = {
           preferred_contact:
             | Database["public"]["Enums"]["contact_method"]
             | null
+          text_consent_at: string | null
+          text_reminders: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           alt_phone?: string | null
@@ -274,6 +499,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email?: string | null
+          email_reminders?: boolean
           emergency_contact?: string | null
           first_name: string
           home_location_id?: string | null
@@ -285,6 +511,8 @@ export type Database = {
           preferred_contact?:
             | Database["public"]["Enums"]["contact_method"]
             | null
+          text_consent_at?: string | null
+          text_reminders?: boolean
           updated_at?: string
         }
         Update: {
@@ -294,6 +522,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email?: string | null
+          email_reminders?: boolean
           emergency_contact?: string | null
           first_name?: string
           home_location_id?: string | null
@@ -305,6 +534,8 @@ export type Database = {
           preferred_contact?:
             | Database["public"]["Enums"]["contact_method"]
             | null
+          text_consent_at?: string | null
+          text_reminders?: boolean
           updated_at?: string
         }
         Relationships: [
@@ -344,6 +575,7 @@ export type Database = {
           voided: boolean
           weight_lbs: number | null
         }
+        ComputedFields: never
         Insert: {
           behavior?: Database["public"]["Enums"]["visit_behavior"] | null
           correction_reason?: string | null
@@ -426,6 +658,7 @@ export type Database = {
           location_id: string
           organization_id: string
         }
+        ComputedFields: never
         Insert: {
           invitation_id: string
           location_id: string
@@ -470,6 +703,7 @@ export type Database = {
           role: Database["public"]["Enums"]["member_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -512,6 +746,49 @@ export type Database = {
           },
         ]
       }
+      location_hours: {
+        Row: {
+          closes_at: string
+          id: string
+          location_id: string
+          opens_at: string
+          organization_id: string
+          weekday: number
+        }
+        ComputedFields: never
+        Insert: {
+          closes_at: string
+          id?: string
+          location_id: string
+          opens_at: string
+          organization_id: string
+          weekday: number
+        }
+        Update: {
+          closes_at?: string
+          id?: string
+          location_id?: string
+          opens_at?: string
+          organization_id?: string
+          weekday?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "location_hours_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "location_hours_organization_id_location_id_fkey"
+            columns: ["organization_id", "location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
       locations: {
         Row: {
           address: string | null
@@ -524,6 +801,7 @@ export type Database = {
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           archived_at?: string | null
@@ -564,6 +842,7 @@ export type Database = {
           member_id: string
           organization_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -595,6 +874,59 @@ export type Database = {
           },
         ]
       }
+      member_schedules: {
+        Row: {
+          ends_at: string
+          id: string
+          location_id: string
+          member_id: string
+          organization_id: string
+          starts_at: string
+          weekday: number
+        }
+        ComputedFields: never
+        Insert: {
+          ends_at: string
+          id?: string
+          location_id: string
+          member_id: string
+          organization_id: string
+          starts_at: string
+          weekday: number
+        }
+        Update: {
+          ends_at?: string
+          id?: string
+          location_id?: string
+          member_id?: string
+          organization_id?: string
+          starts_at?: string
+          weekday?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_schedules_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_schedules_organization_id_location_id_fkey"
+            columns: ["organization_id", "location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "member_schedules_organization_id_member_id_fkey"
+            columns: ["organization_id", "member_id"]
+            isOneToOne: false
+            referencedRelation: "organization_members"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
       organization_members: {
         Row: {
           all_locations: boolean
@@ -608,6 +940,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           all_locations?: boolean
           created_at?: string
@@ -650,6 +983,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -681,6 +1015,7 @@ export type Database = {
           vaccine: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -750,6 +1085,7 @@ export type Database = {
           updated_at: string
           weight_lbs: number | null
         }
+        ComputedFields: never
         Insert: {
           allergies?: string | null
           archived_at?: string | null
@@ -823,6 +1159,7 @@ export type Database = {
           service_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           breed: string
           created_at?: string
@@ -876,6 +1213,7 @@ export type Database = {
           updated_at: string
           xlarge_price_cents: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -934,6 +1272,7 @@ export type Database = {
           uploaded_by: string | null
           vaccination_id: string | null
         }
+        ComputedFields: never
         Insert: {
           content_type: string
           created_at?: string
@@ -998,6 +1337,7 @@ export type Database = {
           uploaded_by: string | null
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           content_type: string
           created_at?: string
@@ -1060,6 +1400,7 @@ export type Database = {
           service_id: string | null
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1112,6 +1453,18 @@ export type Database = {
     }
     Functions: {
       accept_invitation: { Args: { p_invitation_id: string }; Returns: string }
+      book_appointments: {
+        Args: {
+          p_location_id: string
+          p_notes: string
+          p_organization_id: string
+          p_pets: Json
+          p_repeat_count: number
+          p_repeat_weeks: number
+          p_starts_at: string
+        }
+        Returns: string
+      }
       create_organization: {
         Args: {
           p_display_name?: string
@@ -1137,7 +1490,7 @@ export type Database = {
         Returns: string
       }
       my_invitations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           expires_at: string
           id: string
@@ -1203,8 +1556,16 @@ export type Database = {
         Args: { p_archived: boolean; p_client_id: string }
         Returns: undefined
       }
+      set_location_hours: {
+        Args: { p_hours: Json; p_location_id: string }
+        Returns: undefined
+      }
       set_member_active: {
         Args: { p_active: boolean; p_member_id: string }
+        Returns: undefined
+      }
+      set_member_schedule: {
+        Args: { p_days: Json; p_member_id: string }
         Returns: undefined
       }
       set_pet_archived: {
@@ -1229,6 +1590,19 @@ export type Database = {
           user_id: string
         }[]
       }
+      update_appointment: {
+        Args: {
+          p_appointment_id: string
+          p_ends_at: string
+          p_groomer_member_id: string
+          p_location_id: string
+          p_move_group: boolean
+          p_notes: string
+          p_services: Json
+          p_starts_at: string
+        }
+        Returns: undefined
+      }
       update_member: {
         Args: {
           p_all_locations?: boolean
@@ -1252,6 +1626,12 @@ export type Database = {
       }
     }
     Enums: {
+      appointment_status:
+        | "booked"
+        | "checked_in"
+        | "completed"
+        | "cancelled"
+        | "no_show"
       checklist_frequency: "daily" | "weekly" | "monthly"
       contact_method: "call" | "text" | "email"
       member_role:
@@ -1398,6 +1778,13 @@ export const Constants = {
   },
   public: {
     Enums: {
+      appointment_status: [
+        "booked",
+        "checked_in",
+        "completed",
+        "cancelled",
+        "no_show",
+      ],
       checklist_frequency: ["daily", "weekly", "monthly"],
       contact_method: ["call", "text", "email"],
       member_role: [

@@ -1,4 +1,4 @@
-# Runs the pgTAP tests in supabase/tests/database against the linked
+﻿# Runs the pgTAP tests in supabase/tests/database against the linked
 # Supabase project WITHOUT Docker, and keeps no test data.
 #
 # How it works: each test file is wrapped so every assertion's result is
@@ -41,7 +41,7 @@ Get-ChildItem (Join-Path $root 'supabase\tests\database') -Filter '*.test.sql' |
   $runner = Join-Path $tmp $_.Name
   [IO.File]::WriteAllText($runner, $body + $tail, $utf8)
 
-  $cliArgs = @('supabase', 'db', 'query', '--remote', '-f', $runner)
+  $cliArgs = @('--yes', 'supabase@2', 'db', 'query', '--linked', '-f', $runner)
   if ($Yes) { $cliArgs += '--yes' }
   # The CLI writes status lines to stderr; don't treat those as failures.
   $ErrorActionPreference = 'Continue'
